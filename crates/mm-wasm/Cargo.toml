@@ -1,0 +1,23 @@
+[package]
+name = "mm-wasm"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mm-core = { path = "../mm-core" }
+mm-wire = { path = "../mm-wire" }
+num-bigint = "0.4"
+mm-client = { path = "../mm-client" }
+wasm-bindgen = "=0.2.92"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+postcard = { version = "1", features = ["use-std"] }
+rand = "0.8"
+hex = "0.4"
+base64 = "0.22"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }

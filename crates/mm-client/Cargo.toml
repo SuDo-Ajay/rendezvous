@@ -1,0 +1,43 @@
+[package]
+name = "mm-client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mm-core = { path = "../mm-core" }
+mm-wire = { path = "../mm-wire" }
+web-time = "1"
+ed25519-dalek = "2"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+num-bigint = "0.4"
+blake3 = "1"
+bip39 = { version = "2", default-features = false, features = ["alloc"] }
+rand_chacha = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+postcard = { version = "1", features = ["use-std"] }
+tracing = "0.1"
+rand = "0.8"
+hex = "0.4"
+thiserror = "1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["client", "client-legacy", "http1", "tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "sync", "time", "signal"] }
+tokio-tungstenite = "0.21"
+futures-util = "0.3"
+clap = { version = "4", features = ["derive"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["js"] }
+
+[dev-dependencies]
+mm-board = { path = "../mm-board" }
+axum = "0.7"
+rand_chacha = "0.3"
+tempfile = "3"

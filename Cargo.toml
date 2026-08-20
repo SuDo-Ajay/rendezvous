@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/mm-core", "crates/mm-wire", "crates/mm-board", "crates/mm-client", "crates/mm-harness", "crates/mm-wasm"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

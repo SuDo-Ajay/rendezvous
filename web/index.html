@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rendezvous</title>
+
+    <!-- The board serves everything under COEP: require-corp, so the stylesheet
+         has to be fetched in CORS mode or it is blocked and the whole type
+         system falls back to system fonts. Google's font CDN answers with
+         `Access-Control-Allow-Origin: *`, so `crossorigin` is all it needs. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+      crossorigin
+    />
+
+    <style>
+      *{box-sizing:border-box}
+      body{margin:0;background:#EFEBE3;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+      a{color:#1F6F63;text-decoration:none;border-bottom:1px solid rgba(31,111,99,.35)}
+      a:hover{color:#A44A2E;border-bottom-color:rgba(164,74,46,.45)}
+      input,textarea,button{font:inherit;color:inherit}
+      @keyframes rowIn{from{background:rgba(79,191,168,.20)}to{background:rgba(79,191,168,0)}}
+      @keyframes scanx{0%{transform:translateX(-120%)}100%{transform:translateX(520%)}}
+      @keyframes softpulse{0%,100%{opacity:.30}50%{opacity:.95}}
+      @keyframes alarmband{0%,100%{background:#B3251C}50%{background:#8E1B14}}
+      @keyframes noticeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes slideIn{from{transform:translateX(24px);opacity:0}to{transform:translateX(0);opacity:1}}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
