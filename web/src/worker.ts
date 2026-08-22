@@ -338,6 +338,15 @@ const keygenInFlight = new Set<string>();
 const prepKey = (epoch: number, seat: number) => `prepare:${epoch}:${seat}`;
 const serveKey = (epoch: number, seat: number) => `serve:${epoch}:${seat}`;
 /**
+ * A seat as a person counts it, for log lines only.
+ *
+ * Seats are 0-based and must stay that way: the index selects a roster entry,
+ * seeds the key share, and goes on the wire. But these lines are rendered in
+ * the app's event view, and "committee member 0" reads as a fault to anybody
+ * who has not written an array subscript. Every other use of `seat` is raw.
+ */
+const seatLabel = (seat: number) => seat + 1;
+/**
  * The epoch this device has already posted a ticket for.
  *
  * The engine only knows an entry exists once its record comes back off the
@@ -1172,7 +1181,7 @@ async function prepareUpcoming(): Promise<void> {
     // Cheap, and worth it: a reload during the epoch would otherwise search
     // again for something already on disk.
     if (await idbGet(primesKey(epoch, seat, mine.userId()))) return;
-    log(`drawn for seat ${seat} in epoch ${epoch}; preparing its key share a full epoch early`);
+    log(`drawn for seat ${seatLabel(seat)} in epoch ${epoch}; preparing its key share a full epoch early`);
     const { pHex, qHex } = await derivePrimes(seedHex, paillierBits);
     // Filed against the seat as well as the epoch, and unconditionally: these
     // primes are exactly what that (epoch, seat) needs, whatever has happened
@@ -1305,9 +1314,9 @@ async function beginServing(seat: number, epoch: number): Promise<void> {
       let qHex: string;
       if (prepared) {
         ({ pHex, qHex } = JSON.parse(prepared) as { pHex: string; qHex: string });
-        log(`serving seat ${seat} in epoch ${epoch} from a key share prepared last epoch`);
+        log(`serving seat ${seatLabel(seat)} in epoch ${epoch} from a key share prepared last epoch`);
       } else {
-        log(`drawn for seat ${seat} in epoch ${epoch}; deriving a key share`);
+        log(`drawn for seat ${seatLabel(seat)} in epoch ${epoch}; deriving a key share`);
         declareDuty();
         const seedHex = mine.committeeSeed(seat);
         ({ pHex, qHex } = await derivePrimes(seedHex, paillierBits));
@@ -1340,7 +1349,7 @@ async function beginServing(seat: number, epoch: number): Promise<void> {
     // queued rather than posted, and go out behind the announcement.
     await drainPosts();
     emitCommittee();
-    log(`serving as committee member ${seat}`);
+    log(`serving as committee member ${seatLabel(seat)}`);
   } catch (e) {
     emit({ type: 'error', text: e instanceof Error ? e.message : String(e) });
     // Whatever went wrong, this device did not take up the seat, and it must

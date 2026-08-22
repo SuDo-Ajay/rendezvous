@@ -969,7 +969,10 @@ export function derive(s: DeriveState, props: DesignProps, act: Actions) {
     return {
       // Three slots, and not one of them carries a name. A member cannot
       // identify the other two any more than it can the pairs it serves.
+      // `i` is the seat as the engine spells it, kept 0-based and used only as
+      // a key; `n` is the same seat counted the way a person counts.
       i: String(i),
+      n: String(i + 1),
       label: mine ? 'This device' : filled ? 'Online' : 'Waiting',
       sub: mine ? 'one of three key shares' : filled ? 'key share published' : 'no keys yet',
       bg: mine ? '#F2EDE3' : filled ? '#FFFDF9' : 'transparent',
@@ -1311,9 +1314,11 @@ export function derive(s: DeriveState, props: DesignProps, act: Actions) {
     // the whole point of drawing ahead, and it is a real thing happening on
     // this device, so it says so rather than looking idle.
     drawnNext: drawnNext && !serving,
-    // The seat index as the rest of the app spells it, which is zero-based --
-    // "member 0" appears in the duty card and in the drawer's three slots.
-    drawnNextLine: `Drawn for epoch ${nextEpochNo} as member ${nextSeat ?? 0} of three.`,
+    // Counted from one, here and in every other line a person reads. The seat
+    // is 0-based everywhere it means something -- it indexes the roster, seeds
+    // the key share, and goes on the wire that way -- but "member 0 of three"
+    // reads as a bug to somebody who has never seen an array.
+    drawnNextLine: `Drawn for epoch ${nextEpochNo} as member ${(nextSeat ?? 0) + 1} of three.`,
     // True for the whole epoch, because nothing here can see whether the search
     // is running, done, or about to be retried. A line that said "preparing
     // now" would go on saying it long after it finished.
@@ -1358,7 +1363,7 @@ export function derive(s: DeriveState, props: DesignProps, act: Actions) {
     dutyPipFg: serving ? (keysReady ? '#1E5A51' : '#8A5A20') : drawnNext ? '#8A5A20' : '#A79E8E',
     dutyPipLabel,
     dutyLine1: serving
-      ? 'Committee member ' + memberIndex + ' of three.'
+      ? 'Committee member ' + (memberIndex + 1) + ' of three.'
       : '',
     // Only rendered while serving now; the draw itself is `drawHead`/`drawSub`
     // above it, which every device sees whether or not it was drawn.
@@ -1371,7 +1376,7 @@ export function derive(s: DeriveState, props: DesignProps, act: Actions) {
       : s.restored
         ? 'Re-deriving your key share.'
         : 'Preparing your key share in the background.',
-    dutyTitle: serving ? 'You are member ' + memberIndex + ' this epoch.' : 'Not serving',
+    dutyTitle: serving ? 'You are member ' + (memberIndex + 1) + ' this epoch.' : 'Not serving',
     dutyLinesOpen: !(serving && s.ui.notice),
     openDuty: act.openDuty,
     closeDuty: act.closeDuty,

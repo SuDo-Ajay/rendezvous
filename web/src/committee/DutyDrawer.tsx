@@ -89,7 +89,7 @@ export default function DutyDrawer({ v }: { v: Vals }) {
               }}
             >
               <div style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '.12em', color: s.dim }}>
-                MEMBER {s.i}
+                MEMBER {s.n}
               </div>
               <div style={{ fontSize: '13px', fontWeight: 500, marginTop: '7px', color: s.fg }}>
                 {s.label}
